@@ -1,8 +1,10 @@
+
 package com.calculator.Devopscie2;
 
 public class Calculator {
 
     public int add(int a, int b) {
+        int result = a + b;  // Code Smell: Unused variable
         return a + b;
     }
 

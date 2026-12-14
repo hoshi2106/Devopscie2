@@ -20,7 +20,7 @@ public class CalculatorTest {
 
     @Test
     public void testMultiplication() {
-        assertEquals(60, c.multiply(10, 5)); // Wrong expected value
+        assertEquals(50, c.multiply(10, 5));
     }
 
     @Test
