@@ -1,3 +1,4 @@
+
 package com.calculator.Devopscie2;
 
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,7 @@ public class CalculatorTest {
 
     @Test
     public void testMultiplication() {
-        assertEquals(50, c.multiply(10, 5));
+        assertEquals(60, c.multiply(10, 5)); // Wrong expected value
     }
 
     @Test
