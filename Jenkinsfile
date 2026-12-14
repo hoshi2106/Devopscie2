@@ -3,15 +3,15 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.10'
+        jdk 'JDK25'
+        maven 'Maven'
     }
 
     stages {
 
         stage('SCM Synchronization') {
             steps {
-                echo 'Source code checked out'
+                echo 'Source code checked out successfully'
             }
         }
 
