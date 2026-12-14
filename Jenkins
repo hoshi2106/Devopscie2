@@ -3,15 +3,16 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.10'
+        jdk 'JDK25'
+        maven 'Maven'
     }
 
     stages {
 
         stage('SCM Synchronization') {
             steps {
-                echo 'Source code checked out'
+                echo 'Checking source code'
+                checkout scm
             }
         }
 
@@ -21,14 +22,17 @@ pipeline {
             }
         }
 
-        stage('Compilation and Testing') {
+        stage('Compilation and Automated Testing') {
             steps {
+                echo 'Compiling and running JUnit tests'
                 bat 'mvn clean verify'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
+                echo 'Starting SonarQube analysis'
+
                 withSonarQubeEnv('SonarQube-Local') {
                     bat 'mvn sonar:sonar'
                 }
@@ -38,11 +42,15 @@ pipeline {
 
     post {
         success {
-            echo 'Build Successful!'
+            echo 'BUILD SUCCESSFUL!'
         }
 
         failure {
-            echo 'Build Failed!'
+            echo 'BUILD FAILED!'
+        }
+
+        always {
+            echo 'Pipeline execution completed'
         }
     }
 }
