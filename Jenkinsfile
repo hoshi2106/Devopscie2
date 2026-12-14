@@ -2,26 +2,14 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK25'
-        maven 'Maven'
-    }
-
     stages {
-
-        stage('SCM Synchronization') {
+        stage('Git Checkout') {
             steps {
-                echo 'Source code checked out successfully'
+                checkout scm
             }
         }
 
-        stage('Static Verification') {
-            steps {
-                echo 'Performing static verification'
-            }
-        }
-
-        stage('Compilation and Testing') {
+        stage('Build and Test') {
             steps {
                 bat 'mvn clean verify'
             }
@@ -34,15 +22,22 @@ pipeline {
                 }
             }
         }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'Build Successful!'
+            echo 'BUILD SUCCESSFUL - Quality Gate PASSED'
         }
-
         failure {
-            echo 'Build Failed!'
+            echo 'BUILD FAILED - Quality Gate FAILED'
         }
     }
 }
